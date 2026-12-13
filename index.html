@@ -349,6 +349,16 @@
             box-shadow: 0 12px 30px rgba(16, 185, 129, 0.4);
         }
 
+        .btn-download-driver {
+            margin-top: 12px;
+            background: var(--gold-gradient);
+            color: #090d16;
+            box-shadow: 0 12px 30px rgba(251, 191, 36, 0.32);
+        }
+        .btn-download-driver:hover {
+            box-shadow: 0 16px 38px rgba(251, 191, 36, 0.48);
+        }
+
         .download-hint {
             font-size: 12px;
             color: #64748b;
@@ -837,7 +847,7 @@
                     </div>
                 </div>
 
-                <!-- Download Button (Click to Download ONLY - No auto-download) -->
+                <!-- Download Buttons (Click to Download ONLY - No auto-download) -->
                 <div class="btn-download-wrap">
                     <button type="button" class="btn-download" id="btn-download-action" onclick="handleDownloadClick()">
                         <svg viewBox="0 0 24 24">
@@ -845,24 +855,18 @@
                         </svg>
                         <span id="btn-download-text">Download Official APK</span>
                     </button>
-                </div>
-                <div class="download-hint">Compatible with Android 8.0 and higher • Single Click Install</div>
-                <div style="margin-top: 10px; font-size: 11px; color: var(--text-sub); text-align: center;">
-                    Direct Mirrors: <a href="smart_rps.apk" download="smart_rps.apk" style="color: var(--primary); text-decoration: underline; font-weight: 600;">CDN Direct</a> • <a href="https://github.com/Blinders7/smart-rps-download/raw/main/smart_rps.apk" style="color: var(--primary); text-decoration: underline; font-weight: 600;">GitHub Raw Mirror</a>
-                </div>
 
-                <!-- Driver Companion App Download -->
-                <div style="margin-top: 16px; padding: 14px; border-radius: 16px; background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.25); text-align: left;">
-                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
-                        <div>
-                            <div style="font-size: 13px; font-weight: 800; color: var(--accent-gold);">Smart RPS Driver App (v1.0.0)</div>
-                            <div style="font-size: 11px; color: var(--text-sub); margin-top: 2px;">Live Bus GPS, Route Map, ETA, Fuel &amp; KM Reading</div>
-                        </div>
-                        <a href="smart_rps_driver.apk" download="smart_rps_driver.apk" style="background: var(--gold-gradient); color: #090d16; padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap;">Download Driver APK</a>
-                    </div>
-                    <div style="margin-top: 8px; font-size: 11px; color: var(--text-sub);">
-                        GitHub Mirror: <a href="https://github.com/Blinders7/smart-rps-download/raw/main/smart_rps_driver.apk" style="color: var(--accent-gold); text-decoration: underline; font-weight: 600;">smart_rps_driver.apk</a>
-                    </div>
+                    <button type="button" class="btn-download btn-download-driver" id="btn-driver-download-action" onclick="handleDriverDownloadClick()">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z"/>
+                        </svg>
+                        <span id="btn-driver-download-text">Download Driver APK (v1.0.0)</span>
+                    </button>
+                </div>
+                <div class="download-hint">Main App (Students/Teachers/Admin) • Driver App (Live Bus GPS, Fuel &amp; KM)</div>
+                <div style="margin-top: 8px; margin-bottom: 14px; font-size: 11px; color: var(--text-sub); text-align: center; line-height: 1.7;">
+                    Main Mirrors: <a href="smart_rps.apk" download="smart_rps.apk" style="color: var(--primary); text-decoration: underline; font-weight: 600;">CDN Direct</a> • <a href="https://github.com/Blinders7/smart-rps-download/raw/main/smart_rps.apk" style="color: var(--primary); text-decoration: underline; font-weight: 600;">GitHub Raw</a><br>
+                    Driver Mirrors: <a href="smart_rps_driver.apk" download="smart_rps_driver.apk" style="color: var(--accent-gold); text-decoration: underline; font-weight: 600;">CDN Direct</a> • <a href="https://github.com/Blinders7/smart-rps-download/raw/main/smart_rps_driver.apk" style="color: var(--accent-gold); text-decoration: underline; font-weight: 600;">GitHub Raw</a>
                 </div>
 
                 <!-- Download Active Animated Alert (Revealed on click) -->
@@ -1137,6 +1141,29 @@
                 btn.classList.remove('loading');
                 btnText.innerText = `Download APK (v${currentVersion})`;
                 isDownloading = false;
+            }, 6500);
+        }
+
+        function handleDriverDownloadClick() {
+            const btn = document.getElementById('btn-driver-download-action');
+            const btnText = document.getElementById('btn-driver-download-text');
+            const alertBox = document.getElementById('download-alert');
+
+            btnText.innerText = 'Starting Driver APK Download...';
+            alertBox.classList.add('active');
+
+            const hiddenLink = document.createElement('a');
+            hiddenLink.href = 'smart_rps_driver.apk';
+            hiddenLink.setAttribute('download', 'smart_rps_driver.apk');
+            document.body.appendChild(hiddenLink);
+            hiddenLink.click();
+            document.body.removeChild(hiddenLink);
+
+            setTimeout(() => {
+                btnText.innerText = 'Driver APK Started! Install smart_rps_driver.apk';
+            }, 1200);
+            setTimeout(() => {
+                btnText.innerText = 'Download Driver APK (v1.0.0)';
             }, 6500);
         }
 
